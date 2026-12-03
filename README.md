@@ -4,11 +4,8 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&pause=1400&color=2EA043&center=true&vCenter=true&width=640&lines=Automating+the+path+from+code+to+production;Designing+systems+that+hold+up;CI%2FCD+%C2%B7+Linux+%C2%B7+architecture+%C2%B7+data+design" alt="Automating the path from code to production"/>
 
-<!-- Uncomment and fill in your links:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/YOUR-HANDLE/)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:YOUR-EMAIL)
-[![Résumé](https://img.shields.io/badge/R%C3%A9sum%C3%A9-111111?style=for-the-badge&logo=readdotcv&logoColor=white)](LINK-TO-CV-PDF)
--->
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-abd--saeed-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/abd-saeed/)
+[![Email](https://img.shields.io/badge/Email-abdullahpak090%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:abdullahpak090@gmail.com)
 
 </div>
 
@@ -22,6 +19,7 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 
 - 🎯 **Looking for:** DevOps, platform or backend/infrastructure internships
 - 🏆 Competed in the **AIEF 4th International AI Championship** (AI in Fintech)
+- 📫 **Reach me:** [LinkedIn](https://www.linkedin.com/in/abd-saeed/) · [abdullahpak090@gmail.com](mailto:abdullahpak090@gmail.com)
 
 ---
 
