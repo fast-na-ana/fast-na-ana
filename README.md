@@ -29,30 +29,44 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 
 | | Design decision | Where |
 |:---:|---|---|
-| 🧱 | **Layered, defence-in-depth architecture:** designed four independent checks (camera, challenge-response, signal analysis, identity match) feeding one risk-decision layer, so no single check is a point of failure | [PulseGuard](https://github.com/fast-na-ana/pulseguard) |
+| 🌐 | **Serverless peer-to-peer architecture:** host-authoritative game state over WebRTC, with clock-independent host election, automatic host migration, redundant signalling networks and a relay fallback when direct links fail | [Hoptown](https://github.com/fast-na-ana/hoptown) |
+| ⚙️ | **User-space process scheduler:** forks real Linux processes, pins them to a CPU and replays a simulated schedule with `SIGSTOP`/`SIGCONT`, then compares it against the kernel's own scheduling | [SchedLab](https://github.com/fast-na-ana/schedlab) |
+| 🧱 | **Layered, defence-in-depth architecture:** designed four independent checks (camera, challenge-response, signal analysis, identity match) feeding one risk-decision layer, so no single check is a point of failure | [PulseGuard](https://github.com/fast-na-ana/aieduhackathon) |
 | 📚 | **Append-only ledger:** double-entry posting where posted lines are immutable and corrections are reversing entries, with balance enforced per transaction | [Bloc](https://github.com/fast-na-ana/bloc) |
 | 🧩 | **Layered service architecture:** routes → controllers → services → data layer, with auth, optional-auth and admin middleware for role-based access, and the external movie API isolated behind a rate-limited, cached service | [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
 | 🔌 | **Two-process desktop architecture:** a Rust core owns all business logic and the UI talks to it over 36 typed IPC commands, with no HTTP layer | [Bloc](https://github.com/fast-na-ana/bloc) |
-| 🔒 | **Transactional consistency:** multi-table writes such as seat booking, invoice posting or premium upgrades commit atomically or roll back fully, so failures leave no orphan rows | [CampusRide](https://github.com/fast-na-ana/campusride) · [Bloc](https://github.com/fast-na-ana/bloc) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
+| 🔒 | **Transactional consistency:** multi-table writes such as seat booking, invoice posting or premium upgrades commit atomically or roll back fully, so failures leave no orphan rows | [CampusRide](https://github.com/fast-na-ana/zproj) · [Bloc](https://github.com/fast-na-ana/bloc) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
 | 🧭 | **Clear trust boundaries:** the LLM only parses and normalises text, and all medical range checks run in deterministic code against a versioned knowledge base | [Lab Report Analyzer](https://github.com/fast-na-ana/lab-report-analyzer) |
-| 🗃️ | **Data modelling:** normalised relational schemas with views and stored procedures that keep query logic in the database, each with a REST API designed on top | [CampusRide](https://github.com/fast-na-ana/campusride) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
+| 🗃️ | **Data modelling:** normalised relational schemas with views and stored procedures that keep query logic in the database, each with a REST API designed on top | [CampusRide](https://github.com/fast-na-ana/zproj) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
 
 ### ⚙️ DevOps & automation in my projects
 
 | | What I did | Where |
 |:---:|---|---|
+| 🚀 | **CI/CD pipeline:** GitHub Actions builds the C++ server, runs the unit tests, cross-checks the JavaScript engine against the C++ engine on 600 random workloads, then deploys to GitHub Pages | [SchedLab](https://github.com/fast-na-ana/schedlab) |
+| 🧪 | **Automated multi-client testing:** 51 headless-browser scripts spin up several game clients, kill the host mid-match and verify the session survives | [Hoptown](https://github.com/fast-na-ana/hoptown) |
 | 🗄️ | **Schema as code:** 15 forward-only, versioned migrations applied on startup, guarded by a 24-test suite | [Bloc](https://github.com/fast-na-ana/bloc) |
-| 🍴 | **Maintain a downstream fork** of a 3,900-commit open-source app that ships through **GitHub Actions** build, lint, test and publish workflows | [Bloc Books](https://github.com/fast-na-ana/bloc-books) |
-| 🔁 | **Restartable, parallel batch pipeline:** 2,587 inputs processed on a worker pool with cached stages and per-item status logs, so a multi-hour job can stop and resume safely | [PulseGuard](https://github.com/fast-na-ana/pulseguard) |
-| 🛠️ | **Scripted environment provisioning:** one script creates the database, loads the schema and seed data, and another installs every dependency | [CampusRide](https://github.com/fast-na-ana/campusride) |
-| 🔑 | **Config through environment variables:** secrets kept out of code, with `.env.example` templates checked in | [Lab Report Analyzer](https://github.com/fast-na-ana/lab-report-analyzer) · [CampusRide](https://github.com/fast-na-ana/campusride) |
-| 📦 | **Portable build artifacts:** model exported to ONNX with a config sidecar, so it runs fully offline on the target machine | [PulseGuard](https://github.com/fast-na-ana/pulseguard) |
+| 🍴 | **Maintain a downstream fork** of a 3,900-commit open-source app that ships through **GitHub Actions** build, lint, test and publish workflows | [Bloc Books](https://github.com/fast-na-ana/bloc2) |
+| 🔁 | **Restartable, parallel batch pipeline:** 2,587 inputs processed on a worker pool with cached stages and per-item status logs, so a multi-hour job can stop and resume safely | [PulseGuard](https://github.com/fast-na-ana/aieduhackathon) |
+| 🛠️ | **Scripted environment provisioning:** one script creates the database, loads the schema and seed data, and another installs every dependency | [CampusRide](https://github.com/fast-na-ana/zproj) |
 
 ---
 
 ### ⭐ Featured projects
 
 <table>
+<tr>
+<td width="50%" valign="top">
+<h4>🖥️ <a href="https://github.com/fast-na-ana/schedlab">SchedLab</a></h4>
+<p>CPU scheduling simulator with a <b>C++17 core and no external libraries</b>: its own HTTP server, auth (PBKDF2, session cookies) and 7 algorithms up to MLFQ. Real-process mode drives Linux processes with <code>fork</code> and signals. A <b>CI/CD pipeline</b> tests it and deploys a <a href="https://fast-na-ana.github.io/schedlab/">live demo</a>.</p>
+<p><code>C++17</code> <code>Linux</code> <code>GitHub Actions</code> <code>JavaScript</code></p>
+</td>
+<td width="50%" valign="top">
+<h4>🎯 <a href="https://github.com/fast-na-ana/hoptown">Hoptown</a></h4>
+<p>Multiplayer browser FPS with <b>no game server</b>: peer-to-peer WebRTC, host-authoritative state, host election and <b>automatic host migration</b>, plus a relay fallback. A* bots in 4 difficulty tiers, 4 modes, 4 maps and 51 headless multi-client tests. <a href="https://fast-na-ana.github.io/hoptown/">Play it</a>.</p>
+<p><code>JavaScript</code> <code>Three.js</code> <code>WebRTC</code> <code>Puppeteer</code></p>
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 <h4>📒 <a href="https://github.com/fast-na-ana/bloc">Bloc</a></h4>
@@ -67,29 +81,19 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h4>🫀 <a href="https://github.com/fast-na-ana/pulseguard">PulseGuard</a></h4>
+<h4>🫀 <a href="https://github.com/fast-na-ana/aieduhackathon">PulseGuard</a></h4>
 <p>A layered deepfake firewall for remote KYC, designed as four independent checks feeding one risk decision, and backed by a restartable data pipeline over <b>15k+ video windows</b> and a model packaged for <b>offline deployment</b>.</p>
 <p><code>Python</code> <code>PyTorch</code> <code>OpenCV</code> <code>ONNX</code></p>
 </td>
 <td width="50%" valign="top">
-<h4>🚗 <a href="https://github.com/fast-na-ana/campusride">CampusRide</a></h4>
+<h4>🚗 <a href="https://github.com/fast-na-ana/zproj">CampusRide</a></h4>
 <p>Three-tier carpooling platform: a 14-table SQL Server schema, an Express REST API with JWT auth and transactional seat booking, a React frontend, and scripted database provisioning.</p>
 <p><code>Node.js</code> <code>Express</code> <code>SQL Server</code> <code>React</code> <code>PowerShell</code></p>
 </td>
 </tr>
-<tr>
-<td width="50%" valign="top">
-<h4>📗 <a href="https://github.com/fast-na-ana/bloc-books">Bloc Books</a></h4>
-<p>A customised, fully offline build of the open-source Frappe Books. I removed the network dependencies (telemetry, updater, sync) and added credit control, payment verification and keyboard-first entry. About <b>30 commits across 240+ files</b>.</p>
-<p><code>TypeScript</code> <code>Vue 3</code> <code>Electron</code> <code>GitHub Actions</code></p>
-</td>
-<td width="50%" valign="top">
-<h4>🩺 <a href="https://github.com/fast-na-ana/lab-report-analyzer">Lab Report Analyzer</a></h4>
-<p>Lab-report analysis with a strict boundary: an LLM parses PDFs, and a deterministic engine checks values against a 125-test knowledge base, so the numbers can't be hallucinated. Supports Urdu, Punjabi and voice.</p>
-<p><code>Python</code> <code>Streamlit</code> <code>Groq / Llama 3.3</code></p>
-</td>
-</tr>
 </table>
+
+**More:** [Bloc Books](https://github.com/fast-na-ana/bloc2): a customised offline build of Frappe Books with credit control and payment verification (Vue 3, Electron) · [Lab Report Analyzer](https://github.com/fast-na-ana/lab-report-analyzer): LLM parsing plus deterministic checks of lab reports against Pakistani reference ranges (Python, Streamlit)
 
 ---
 
@@ -101,11 +105,11 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 
 **Languages**
 <br/>
-<img src="https://skillicons.dev/icons?i=py,ts,js,rust&perline=12" alt="Python, TypeScript, JavaScript, Rust"/>
+<img src="https://skillicons.dev/icons?i=cpp,py,ts,js,rust&perline=12" alt="C++, Python, TypeScript, JavaScript, Rust"/>
 
 **Backend, apps & data**
 <br/>
-<img src="https://skillicons.dev/icons?i=nodejs,express,react,vue,tauri,electron,sqlite&perline=12" alt="Node.js, Express, React, Vue, Tauri, Electron, SQLite"/>
+<img src="https://skillicons.dev/icons?i=nodejs,express,react,vue,threejs,tauri,electron,sqlite&perline=12" alt="Node.js, Express, React, Vue, Three.js, Tauri, Electron, SQLite"/>
 
 **Also worked with**
 <br/>
