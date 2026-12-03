@@ -29,13 +29,13 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 |:---:|---|---|
 | 🌐 | **Serverless peer-to-peer architecture:** host-authoritative game state over WebRTC, with clock-independent host election, automatic host migration, redundant signalling networks and a relay fallback when direct links fail | [Hoptown](https://github.com/fast-na-ana/hoptown) |
 | ⚙️ | **User-space process scheduler:** forks real Linux processes, pins them to a CPU and replays a simulated schedule with `SIGSTOP`/`SIGCONT`, then compares it against the kernel's own scheduling | [SchedLab](https://github.com/fast-na-ana/schedlab) |
-| 🧱 | **Layered, defence-in-depth architecture:** designed four independent checks (camera, challenge-response, signal analysis, identity match) feeding one risk-decision layer, so no single check is a point of failure | [PulseGuard](https://github.com/fast-na-ana/aieduhackathon) |
+| 🧱 | **Layered, defence-in-depth architecture:** designed four independent checks (camera, challenge-response, signal analysis, identity match) feeding one risk-decision layer, so no single check is a point of failure | [PulseGuard](https://github.com/fast-na-ana/PulseGuard) |
 | 📚 | **Append-only ledger:** double-entry posting where posted lines are immutable and corrections are reversing entries, with balance enforced per transaction | [Bloc](https://github.com/fast-na-ana/bloc) |
 | 🧩 | **Layered service architecture:** routes → controllers → services → data layer, with auth, optional-auth and admin middleware for role-based access, and the external movie API isolated behind a rate-limited, cached service | [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
 | 🔌 | **Two-process desktop architecture:** a Rust core owns all business logic and the UI talks to it over 36 typed IPC commands, with no HTTP layer | [Bloc](https://github.com/fast-na-ana/bloc) |
-| 🔒 | **Transactional consistency:** multi-table writes such as seat booking, invoice posting or premium upgrades commit atomically or roll back fully, so failures leave no orphan rows | [CampusRide](https://github.com/fast-na-ana/zproj) · [Bloc](https://github.com/fast-na-ana/bloc) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
+| 🔒 | **Transactional consistency:** multi-table writes such as seat booking, invoice posting or premium upgrades commit atomically or roll back fully, so failures leave no orphan rows | [CampusRide](https://github.com/fast-na-ana/CampusRide) · [Bloc](https://github.com/fast-na-ana/bloc) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
 | 🧭 | **Clear trust boundaries:** the LLM only parses and normalises text, and all medical range checks run in deterministic code against a versioned knowledge base | [Lab Report Analyzer](https://github.com/fast-na-ana/lab-report-analyzer) |
-| 🗃️ | **Data modelling:** normalised relational schemas with views and stored procedures that keep query logic in the database, each with a REST API designed on top | [CampusRide](https://github.com/fast-na-ana/zproj) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
+| 🗃️ | **Data modelling:** normalised relational schemas with views and stored procedures that keep query logic in the database, each with a REST API designed on top | [CampusRide](https://github.com/fast-na-ana/CampusRide) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
 
 ### ⚙️ DevOps & automation in my projects
 
@@ -44,9 +44,9 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 | 🚀 | **CI/CD pipeline:** GitHub Actions builds the C++ server, runs the unit tests, cross-checks the JavaScript engine against the C++ engine on 600 random workloads, then deploys to GitHub Pages | [SchedLab](https://github.com/fast-na-ana/schedlab) |
 | 🧪 | **Automated multi-client testing:** 51 headless-browser scripts spin up several game clients, kill the host mid-match and verify the session survives | [Hoptown](https://github.com/fast-na-ana/hoptown) |
 | 🗄️ | **Schema as code:** 15 forward-only, versioned migrations applied on startup, guarded by a 24-test suite | [Bloc](https://github.com/fast-na-ana/bloc) |
-| 🍴 | **Maintain a downstream fork** of a 3,900-commit open-source app that ships through **GitHub Actions** build, lint, test and publish workflows | [Bloc Books](https://github.com/fast-na-ana/bloc2) |
-| 🔁 | **Restartable, parallel batch pipeline:** 2,587 inputs processed on a worker pool with cached stages and per-item status logs, so a multi-hour job can stop and resume safely | [PulseGuard](https://github.com/fast-na-ana/aieduhackathon) |
-| 🛠️ | **Scripted environment provisioning:** one script creates the database, loads the schema and seed data, and another installs every dependency | [CampusRide](https://github.com/fast-na-ana/zproj) |
+| 🍴 | **Maintain a downstream fork** of a 3,900-commit open-source app that ships through **GitHub Actions** build, lint, test and publish workflows | [Bloc Books](https://github.com/fast-na-ana/bloc-books) |
+| 🔁 | **Restartable, parallel batch pipeline:** 2,587 inputs processed on a worker pool with cached stages and per-item status logs, so a multi-hour job can stop and resume safely | [PulseGuard](https://github.com/fast-na-ana/PulseGuard) |
+| 🛠️ | **Scripted environment provisioning:** one script creates the database, loads the schema and seed data, and another installs every dependency | [CampusRide](https://github.com/fast-na-ana/CampusRide) |
 
 ---
 
@@ -79,19 +79,19 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h4>🫀 <a href="https://github.com/fast-na-ana/aieduhackathon">PulseGuard</a></h4>
+<h4>🫀 <a href="https://github.com/fast-na-ana/PulseGuard">PulseGuard</a></h4>
 <p>A layered deepfake firewall for remote KYC, designed as four independent checks feeding one risk decision, and backed by a restartable data pipeline over <b>15k+ video windows</b> and a model packaged for <b>offline deployment</b>.</p>
 <p><code>Python</code> <code>PyTorch</code> <code>OpenCV</code> <code>ONNX</code></p>
 </td>
 <td width="50%" valign="top">
-<h4>🚗 <a href="https://github.com/fast-na-ana/zproj">CampusRide</a></h4>
+<h4>🚗 <a href="https://github.com/fast-na-ana/CampusRide">CampusRide</a></h4>
 <p>Three-tier carpooling platform: a 14-table SQL Server schema, an Express REST API with JWT auth and transactional seat booking, a React frontend, and scripted database provisioning.</p>
 <p><code>Node.js</code> <code>Express</code> <code>SQL Server</code> <code>React</code> <code>PowerShell</code></p>
 </td>
 </tr>
 </table>
 
-**More:** [Bloc Books](https://github.com/fast-na-ana/bloc2): a customised offline build of Frappe Books with credit control and payment verification (Vue 3, Electron) · [Lab Report Analyzer](https://github.com/fast-na-ana/lab-report-analyzer): LLM parsing plus deterministic checks of lab reports against Pakistani reference ranges (Python, Streamlit)
+**More:** [Bloc Books](https://github.com/fast-na-ana/bloc-books): a customised offline build of Frappe Books with credit control and payment verification (Vue 3, Electron) · [Lab Report Analyzer](https://github.com/fast-na-ana/lab-report-analyzer): LLM parsing plus deterministic checks of lab reports against Pakistani reference ranges (Python, Streamlit)
 
 ---
 
