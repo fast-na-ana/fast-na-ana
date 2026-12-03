@@ -34,7 +34,7 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 | 🧩 | **Layered service architecture:** routes → controllers → services → data layer, with auth, optional-auth and admin middleware for role-based access, and the external movie API isolated behind a rate-limited, cached service | [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
 | 🔌 | **Two-process desktop architecture:** a Rust core owns all business logic and the UI talks to it over 36 typed IPC commands, with no HTTP layer | [Bloc](https://github.com/fast-na-ana/bloc) |
 | 🔒 | **Transactional consistency:** multi-table writes such as seat booking, invoice posting or premium upgrades commit atomically or roll back fully, so failures leave no orphan rows | [CampusRide](https://github.com/fast-na-ana/CampusRide) · [Bloc](https://github.com/fast-na-ana/bloc) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
-| 🧭 | **Clear trust boundaries:** the LLM only parses and normalises text, and all medical range checks run in deterministic code against a versioned knowledge base | [Lab Report Analyzer](https://github.com/fast-na-ana/lab-report-analyzer) |
+| 🧭 | **Clear trust boundaries:** the LLM only parses and normalises text, and all medical range checks run in deterministic code against a curated, source-cited knowledge base | [Lab Report Analyzer](https://github.com/fast-na-ana/lab-report-analyzer) |
 | 🗃️ | **Data modelling:** normalised relational schemas with views and stored procedures that keep query logic in the database, each with a REST API designed on top | [CampusRide](https://github.com/fast-na-ana/CampusRide) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
 
 ### ⚙️ DevOps & automation in my projects
@@ -42,9 +42,9 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 | | What I did | Where |
 |:---:|---|---|
 | 🚀 | **CI/CD pipeline:** GitHub Actions builds the C++ server, runs the unit tests, cross-checks the JavaScript engine against the C++ engine on 600 random workloads, then deploys to GitHub Pages | [SchedLab](https://github.com/fast-na-ana/schedlab) |
-| 🧪 | **Automated multi-client testing:** 51 headless-browser scripts spin up several game clients, kill the host mid-match and verify the session survives | [Hoptown](https://github.com/fast-na-ana/hoptown) |
+| 🧪 | **Headless multi-client test suite:** 51 Puppeteer scripts spin up several game clients in one browser, kill the host mid-match and verify the session survives | [Hoptown](https://github.com/fast-na-ana/hoptown) |
 | 🗄️ | **Schema as code:** 15 forward-only, versioned migrations applied on startup, guarded by a 24-test suite | [Bloc](https://github.com/fast-na-ana/bloc) |
-| 🍴 | **Maintain a downstream fork** of a 3,900-commit open-source app that ships through **GitHub Actions** build, lint, test and publish workflows | [Bloc Books](https://github.com/fast-na-ana/bloc-books) |
+| 🍴 | **Maintain a downstream fork** of a 3,900-commit open-source codebase: about 30 focused commits across 240+ files, with Mocha specs for the new business rules | [Bloc Books](https://github.com/fast-na-ana/bloc-books) |
 | 🔁 | **Restartable, parallel batch pipeline:** 2,587 inputs processed on a worker pool with cached stages and per-item status logs, so a multi-hour job can stop and resume safely | [PulseGuard](https://github.com/fast-na-ana/PulseGuard) |
 | 🛠️ | **Scripted environment provisioning:** one script creates the database, loads the schema and seed data, and another installs every dependency | [CampusRide](https://github.com/fast-na-ana/CampusRide) |
 
@@ -73,7 +73,7 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 </td>
 <td width="50%" valign="top">
 <h4>🎬 <a href="https://github.com/ofar00q/Cinesocial-Webapp">CineSocial</a> <sub>team project</sub></h4>
-<p>A social platform for rating and discussing films. Built as a layered Express backend with <b>11 REST modules</b>, role-based auth middleware, a rate-limited and cached <b>TMDB</b> integration service, and a SQL Server data layer of views, stored procedures and transactional workflows. I was the top committer, including the architecture refactor.</p>
+<p>A social platform for rating and discussing films. Built as a layered Express backend with <b>11 REST modules</b>, role-based auth middleware, a rate-limited and cached <b>TMDB</b> integration service, and a SQL Server data layer of views, stored procedures and transactional workflows. I wrote most of the application code, including the architecture refactor.</p>
 <p><code>React</code> <code>Express</code> <code>SQL Server</code> <code>JWT</code> <code>REST</code></p>
 </td>
 </tr>
