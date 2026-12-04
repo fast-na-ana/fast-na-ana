@@ -33,9 +33,9 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 | 📚 | **Append-only ledger:** double-entry posting where posted lines are immutable and corrections are reversing entries, with balance enforced per transaction | [Bloc](https://github.com/fast-na-ana/bloc) |
 | 🧩 | **Layered service architecture:** routes → controllers → services → data layer, with auth, optional-auth and admin middleware for role-based access, and the external movie API isolated behind a rate-limited, cached service | [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
 | 🔌 | **Two-process desktop architecture:** a Rust core owns all business logic and the UI talks to it over 36 typed IPC commands, with no HTTP layer | [Bloc](https://github.com/fast-na-ana/bloc) |
-| 🔒 | **Transactional consistency:** multi-table writes such as seat booking, invoice posting or premium upgrades commit atomically or roll back fully, so failures leave no orphan rows | [CampusRide](https://github.com/fast-na-ana/CampusRide) · [Bloc](https://github.com/fast-na-ana/bloc) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
+| 🔒 | **Transactional consistency:** multi-table writes such as invoice posting, payment allocation or premium upgrades commit atomically or roll back fully, so failures leave no orphan rows | [Bloc](https://github.com/fast-na-ana/bloc) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
 | 🧭 | **Clear trust boundaries:** the LLM only parses and normalises text, and all medical range checks run in deterministic code against a curated, source-cited knowledge base | [Lab Report Analyzer](https://github.com/fast-na-ana/lab-report-analyzer) |
-| 🗃️ | **Data modelling:** normalised relational schemas with views and stored procedures that keep query logic in the database, each with a REST API designed on top | [CampusRide](https://github.com/fast-na-ana/CampusRide) · [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
+| 🗃️ | **Data modelling:** a normalised relational schema with views and stored procedures that keep query logic in the database, and a REST API designed on top | [CineSocial](https://github.com/ofar00q/Cinesocial-Webapp) |
 
 ### ⚙️ DevOps & automation in my projects
 
@@ -46,7 +46,6 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 | 🗄️ | **Schema as code:** 15 forward-only, versioned migrations applied on startup, guarded by a 24-test suite | [Bloc](https://github.com/fast-na-ana/bloc) |
 | 🍴 | **Maintain a downstream fork** of a 3,900-commit open-source codebase: about 30 focused commits across 240+ files, with Mocha specs for the new business rules | [Bloc Books](https://github.com/fast-na-ana/bloc-books) |
 | 🔁 | **Restartable, parallel batch pipeline:** 2,587 inputs processed on a worker pool with cached stages and per-item status logs, so a multi-hour job can stop and resume safely | [PulseGuard](https://github.com/fast-na-ana/PulseGuard) |
-| 🛠️ | **Scripted environment provisioning:** one script creates the database, loads the schema and seed data, and another installs every dependency | [CampusRide](https://github.com/fast-na-ana/CampusRide) |
 
 ---
 
@@ -84,14 +83,14 @@ I've built desktop apps, web platforms and data pipelines end to end. The work I
 <p><code>Python</code> <code>PyTorch</code> <code>OpenCV</code> <code>ONNX</code></p>
 </td>
 <td width="50%" valign="top">
-<h4>🚗 <a href="https://github.com/fast-na-ana/CampusRide">CampusRide</a></h4>
-<p>Three-tier carpooling platform: a 14-table SQL Server schema, an Express REST API with JWT auth and transactional seat booking, a React frontend, and scripted database provisioning.</p>
-<p><code>Node.js</code> <code>Express</code> <code>SQL Server</code> <code>React</code> <code>PowerShell</code></p>
+<h4>📗 <a href="https://github.com/fast-na-ana/bloc-books">Bloc Books</a></h4>
+<p>A customised, fully offline build of the open-source Frappe Books. I removed the network dependencies (telemetry, updater, sync) and added credit control, payment verification and keyboard-first entry. About <b>30 commits across 240+ files</b>, with tests.</p>
+<p><code>TypeScript</code> <code>Vue 3</code> <code>Electron</code></p>
 </td>
 </tr>
 </table>
 
-**More:** [Bloc Books](https://github.com/fast-na-ana/bloc-books): a customised offline build of Frappe Books with credit control and payment verification (Vue 3, Electron) · [Lab Report Analyzer](https://github.com/fast-na-ana/lab-report-analyzer): LLM parsing plus deterministic checks of lab reports against Pakistani reference ranges (Python, Streamlit)
+**More:** [Lab Report Analyzer](https://github.com/fast-na-ana/lab-report-analyzer): LLM parsing plus deterministic checks of lab reports against Pakistani reference ranges (Python, Streamlit)
 
 ---
 
